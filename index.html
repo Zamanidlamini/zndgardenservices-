@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZND Garden Services</title>
+<style>
+body {margin:0;font-family:Arial, sans-serif;background:#f5f5f5;color:#333;scroll-behavior:smooth;}
+header {background:#1b5e20;color:white;padding:20px;text-align:center;}
+header img {max-width:150px;}
+nav {background:#2e7d32;padding:10px;text-align:center;position:sticky;top:0;}
+nav a {color:white;margin:0 15px;text-decoration:none;font-weight:bold;}
+.hero {background:url('your-image.jpg') center/cover no-repeat;color:white;padding:140px 20px;text-align:center;}
+.hero h1 {font-size:42px;}
+.btn {display:inline-block;margin-top:15px;padding:12px 25px;background:#25D366;color:white;border-radius:30px;text-decoration:none;}
+.section {padding:60px 20px;max-width:1100px;margin:auto;}
+.services, .gallery, .testimonials {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card, .testimonial {background:white;padding:25px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.pricing {background:#e8f5e9;padding:25px;border-radius:12px;}
+.gallery img {width:100%;border-radius:10px;}
+form {max-width:500px;margin:auto;display:flex;flex-direction:column;gap:10px;}
+input, textarea {padding:10px;border-radius:5px;border:1px solid #ccc;}
+button {background:#1b5e20;color:white;padding:12px;border:none;border-radius:5px;}
+footer {background:#1b5e20;color:white;text-align:center;padding:15px;}
+.whatsapp {position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 20px;border-radius:50px;text-decoration:none;}
+</style>
+
+<script>
+function sendToWhatsApp(e){
+ e.preventDefault();
+ let name=document.querySelector('input').value;
+ let phone=document.querySelector('input[type=tel]').value;
+ let message=document.querySelector('textarea').value;
+ let url=`https://wa.me/27631788451?text=Name:%20${name}%0APhone:%20${phone}%0AWork:%20${message}`;
+ window.open(url,'_blank');
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png">
+<h1>ZND Garden Services</h1>
+<p>Professional Garden & Yard Maintenance</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<h1>Clean Yards. Fair Prices.</h1>
+<a class="btn" href="https://wa.me/27631788451">Get a Quote</a>
+</section>
+
+<section class="section" id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="card">Lawn Cutting</div>
+<div class="card">Garden Clean-Ups</div>
+<div class="card">Tree Trimming</div>
+<div class="card">Yard Cleaning</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<h2>Pricing</h2>
+<div class="pricing">
+<p>Small Yard: R300 – R400</p>
+<p>Medium Yard: R450 – R650</p>
+<p>Large Yard: R700+</p>
+</div>
+</section>
+
+<section class="section" id="gallery">
+<h2>Our Work</h2>
+<div class="gallery">
+<img src="before1.jpg">
+<img src="after1.jpg">
+</div>
+</section>
+
+<section class="section" id="contact">
+<h2>Request a Quote</h2>
+<form onsubmit="sendToWhatsApp(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="tel" placeholder="Phone Number" required>
+<textarea placeholder="Work needed" required></textarea>
+<button type="submit">Send via WhatsApp</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 ZND Garden Services</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/27631788451">WhatsApp</a>
+
+</body>
+</html>
